@@ -11,10 +11,10 @@
             box-sizing: border-box;
         }
         body {
-            background-color: #000;
+            background-color: #1f1a00;
             overflow: hidden;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #fff;
+            color: #fff8c6;
         }
         canvas {
             position: absolute;
@@ -36,7 +36,7 @@
             font-size: 5rem;
             font-weight: bold;
             letter-spacing: 2px;
-            text-shadow: 0 0 10px #ff3399, 0 0 20px #ff3399, 0 0 30px #ff3399;
+            text-shadow: 0 0 10px #ffe26f, 0 0 20px #ffe26f, 0 0 30px #ffd733;
             opacity: 0;
             transition: opacity 0.5s ease-in-out;
             text-align: center;
@@ -97,9 +97,9 @@
             position: absolute;
             width: 150px;
             height: 150px;
-            border: 4px solid #fff;
-            box-shadow: 0 0 15px rgba(255, 51, 153, 0.5);
-            background-color: #222;
+            border: 4px solid rgba(255, 230, 130, 0.95);
+            box-shadow: 0 0 18px rgba(255, 212, 60, 0.6);
+            background-color: rgba(40, 30, 0, 0.9);
             overflow: hidden;
             border-radius: 8px;
             opacity: 0;
@@ -110,6 +110,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            filter: sepia(0.15) brightness(0.95) saturate(1.1);
         }
         /* Posisi Foto di sekeliling hati */
         .photo-1 { top: 15%; left: 15%; transform: rotate(-10deg); }
@@ -168,8 +169,8 @@
             ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Warna font hujan (Pink/Neon Magenta khas video)
-            ctx.fillStyle = '#ff3399';
+            // Warna font hujan kuning hangat
+            ctx.fillStyle = '#ffe26f';
             ctx.font = fontSize + 'px monospace';
 
             for (let i = 0; i < rainDrops.length; i++) {
