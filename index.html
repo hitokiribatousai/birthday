@@ -119,6 +119,64 @@
         
         .show { opacity: 1; }
         .show-frame { opacity: 1; transform: scale(1) rotate(var(--r, 0deg)); }
+
+        @media (max-width: 900px) {
+            .text-display {
+                font-size: 4rem;
+            }
+            .heart-center {
+                width: 240px;
+                height: 240px;
+            }
+            .heart-center::before,
+            .heart-center::after {
+                width: 240px;
+                height: 240px;
+                top: -120px;
+            }
+            .heart-center::after {
+                left: 120px;
+            }
+            .heart-text {
+                font-size: 1.4rem;
+            }
+            .photo-frame {
+                width: 120px;
+                height: 120px;
+            }
+            .photo-1 { top: 12%; left: 8%; }
+            .photo-2 { top: 12%; right: 8%; }
+            .photo-3 { bottom: 12%; left: 18%; }
+        }
+
+        @media (max-width: 600px) {
+            .text-display {
+                font-size: 3rem;
+            }
+            .heart-center {
+                width: 200px;
+                height: 200px;
+            }
+            .heart-center::before,
+            .heart-center::after {
+                width: 200px;
+                height: 200px;
+                top: -100px;
+            }
+            .heart-center::after {
+                left: 100px;
+            }
+            .heart-text {
+                font-size: 1.1rem;
+            }
+            .photo-frame {
+                width: 100px;
+                height: 100px;
+            }
+            .photo-1 { top: 10%; left: 6%; transform: rotate(-8deg); }
+            .photo-2 { top: 10%; right: 6%; transform: rotate(8deg); }
+            .photo-3 { bottom: 10%; left: 18%; transform: rotate(4deg); }
+        }
     </style>
 </head>
 <body>
