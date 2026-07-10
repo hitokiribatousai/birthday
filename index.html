@@ -49,6 +49,11 @@
             display: none;
             justify-content: center;
             align-items: center;
+            gap: 24px;
+            padding: 20px;
+            flex-wrap: wrap;
+            flex-direction: row;
+            align-content: center;
         }
         .heart-center {
             position: relative;
@@ -61,6 +66,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            min-width: 300px;
         }
         .heart-center::before,
         .heart-center::after {
@@ -125,57 +131,81 @@
                 font-size: 4rem;
             }
             .heart-center {
-                width: 240px;
-                height: 240px;
+                width: 220px;
+                height: 220px;
             }
             .heart-center::before,
             .heart-center::after {
-                width: 240px;
-                height: 240px;
-                top: -120px;
+                width: 220px;
+                height: 220px;
+                top: -110px;
             }
             .heart-center::after {
-                left: 120px;
+                left: 110px;
             }
             .heart-text {
                 font-size: 1.4rem;
             }
-            .photo-frame {
-                width: 120px;
-                height: 120px;
+            .final-scene {
+                flex-direction: column;
+                padding: 16px;
             }
-            .photo-1 { top: 12%; left: 8%; }
-            .photo-2 { top: 12%; right: 8%; }
-            .photo-3 { bottom: 12%; left: 18%; }
+            .photo-frame {
+                position: relative;
+                width: 110px;
+                height: 110px;
+                margin: 10px auto;
+            }
+            .photo-1,
+            .photo-2,
+            .photo-3 {
+                top: auto !important;
+                right: auto !important;
+                left: auto !important;
+                bottom: auto !important;
+                transform: rotate(var(--r, 0deg));
+            }
         }
 
         @media (max-width: 600px) {
+            body {
+                overflow: auto;
+            }
             .text-display {
-                font-size: 3rem;
+                font-size: 2.4rem;
             }
             .heart-center {
-                width: 200px;
-                height: 200px;
+                width: 170px;
+                height: 170px;
+                min-width: unset;
             }
             .heart-center::before,
             .heart-center::after {
-                width: 200px;
-                height: 200px;
-                top: -100px;
+                width: 170px;
+                height: 170px;
+                top: -85px;
             }
             .heart-center::after {
-                left: 100px;
+                left: 85px;
             }
             .heart-text {
-                font-size: 1.1rem;
+                font-size: 1rem;
+            }
+            .final-scene {
+                flex-direction: column;
+                padding: 12px;
             }
             .photo-frame {
-                width: 100px;
-                height: 100px;
+                position: relative;
+                width: 90px;
+                height: 90px;
+                margin: 8px auto;
             }
-            .photo-1 { top: 10%; left: 6%; transform: rotate(-8deg); }
-            .photo-2 { top: 10%; right: 6%; transform: rotate(8deg); }
-            .photo-3 { bottom: 10%; left: 18%; transform: rotate(4deg); }
+            .photo-1,
+            .photo-2,
+            .photo-3 {
+                transform: rotate(var(--r, 0deg));
+            }
         }
     </style>
 </head>
