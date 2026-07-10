@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sayang</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #000;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
+        }
+        canvas {
+            position: absolute;
+            left: 0;
+            top: 0;
+            z-index: 1;
+        }
+        .container {
+            position: absolute;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+        }
+        /* Style untuk teks besar (Countdown & Ucapan Kata) */
+        .text-display {
+            font-size: 5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px #ff3399, 0 0 20px #ff3399, 0 0 30px #ff3399;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            text-align: center;
+        }
+        /* Tampilan Akhir (Hati & Foto) */
+        .final-scene {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        .heart-center {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            background-color: #ff3399;
+            transform: rotate(-45deg);
+            box-shadow: 0 0 30px #ff3399, 0 0 60px #ff3399;
+            animation: pulse 1.2s infinite alternate;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .heart-center::before,
+        .heart-center::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background-color: #ff3399;
+            border-radius: 50%;
+        }
+        .heart-center::before {
+            top: -150px;
+            left: 0;
+        }
+        .heart-center::after {
+            left: 150px;
+            top: 0;
+        }
+        .heart-text {
+            transform: rotate(45deg);
+            z-index: 5;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-align: center;
+            white-space: nowrap;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        @keyframes pulse {
+            0% { transform: rotate(-45deg) scale(0.95); }
+            100% { transform: rotate(-45deg) scale(1.05); }
+        }
+        /* Style Frame Foto */
+        .photo-frame {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border: 4px solid #fff;
+            box-shadow: 0 0 15px rgba(255, 51, 153, 0.5);
+            background-color: #222;
+            overflow: hidden;
+            border-radius: 8px;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 1s ease-out;
+        }
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        /* Posisi Foto di sekeliling hati */
+        .photo-1 { top: 15%; left: 15%; transform: rotate(-10deg); }
+        .photo-2 { top: 15%; right: 15%; transform: rotate(10deg); }
+        .photo-3 { bottom: 15%; left: 25%; transform: rotate(5deg); }
+        
+        .show { opacity: 1; }
+        .show-frame { opacity: 1; transform: scale(1) rotate(var(--r, 0deg)); }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrix"></canvas>
+
+    <div class="container">
+        <div id="text-output" class="text-display"></div>
+
+        <div id="final-layout" class="final-scene">
+            <div class="heart-center">
+                <div class="heart-text">Happy Birthday<br>💖<br>Nailu Rohma</div>
+            </div>
+            
+            <div class="photo-frame photo-1" style="--r: -10deg;"><img src="foto1.jpg" alt="Kenangan 1"></div>
+            <div class="photo-frame photo-2" style="--r: 10deg;"><img src="foto2.jpg" alt="Kenangan 2"></div>
+            <div class="photo-frame photo-3" style="--r: 5deg;"><img src="foto3.jpg" alt="Kenangan 3"></div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. EFEK MATRIX DIGITAL (PINK/PURPLE) ---
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        // Karakter gabungan digital & romantis
+        const alphabet = "0123456789XOXO💖✨LOVE";
+        const fontSize = 16;
+        let columns = 0;
+        const rainDrops = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            columns = Math.floor(canvas.width / fontSize);
+
+            rainDrops.length = columns;
+            for (let i = 0; i < columns; i++) {
+                rainDrops[i] = rainDrops[i] || 1;
+            }
+        }
+
+        function drawMatrix() {
+            // Memberikan efek trail/jejak samar hitam
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Warna font hujan (Pink/Neon Magenta khas video)
+            ctx.fillStyle = '#ff3399';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < rainDrops.length; i++) {
+                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+
+                if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    rainDrops[i] = 0;
+                }
+                rainDrops[i]++;
+            }
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+
+        resizeCanvas();
+        setInterval(drawMatrix, 30);
+
+
+        // --- 2. LOGIKA TIMELINE / SEQUENCER ---
+        const textOutput = document.getElementById('text-output');
+        const finalLayout = document.getElementById('final-layout');
+        const frames = document.querySelectorAll('.photo-frame');
+
+        // Alur kemunculan teks beserta durasinya (dalam milidetik)
+        const timeline = [
+            { text: "3", duration: 1000 },
+            { text: "2", duration: 1000 },
+            { text: "1", duration: 1000 },
+            { text: "Happy", duration: 1200 },
+            { text: "Birthday", duration: 1200 },
+            { text: "Sayang", duration: 1500 }
+        ];
+
+        let step = 0;
+
+        function runTimeline() {
+            if (step < timeline.length) {
+                // Tampilkan teks saat ini
+                textOutput.innerText = timeline[step].text;
+                textOutput.classList.add('show');
+
+                setTimeout(() => {
+                    // Hilangkan teks sebelum masuk ke teks berikutnya
+                    textOutput.classList.remove('show');
+                    setTimeout(() => {
+                        step++;
+                        runTimeline();
+                    }, 300); // jeda transisi fade-out
+                }, timeline[step].duration);
+            } else {
+                // Jika teks sekuensial selesai, tampilkan layout utama (Hati & Foto)
+                textOutput.style.display = 'none';
+                displayFinalScene();
+            }
+        }
+
+        function displayFinalScene() {
+            finalLayout.style.display = 'flex';
+            
+            // Memunculkan frame foto satu per satu dengan jeda sedikit
+            frames.forEach((frame, index) => {
+                setTimeout(() => {
+                    frame.classList.add('show-frame');
+                }, (index + 1) * 600);
+            });
+        }
+
+        // Jalankan timeline setelah loading halaman beres
+        window.onload = () => {
+            setTimeout(runTimeline, 1000);
+        };
+    </script>
+</body>
+</html>
